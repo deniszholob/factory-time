@@ -267,14 +267,34 @@ function renderFooterSocialLink(action) {
 function renderStaticSections() {
   const data = getData();
 
-  getRequiredElement("site-nav").innerHTML = renderList(
-    data.navItems,
-    renderNavItem,
-  );
-  getRequiredElement("header-actions").innerHTML = renderList(
-    data.actions,
-    renderHeaderAction,
-  );
+  const navItemsHtml = renderList(data.navItems, renderNavItem);
+  getRequiredElement("site-nav").innerHTML = navItemsHtml;
+  getRequiredElement("mobile-site-nav").innerHTML = navItemsHtml;
+
+  const headerActionsHtml = renderList(data.actions, renderHeaderAction);
+  getRequiredElement("header-actions").innerHTML = headerActionsHtml;
+  getRequiredElement("mobile-header-actions").innerHTML = headerActionsHtml;
+
+  const mobileMenu = getRequiredElement("mobile-menu");
+  const mobileMenuToggle = getRequiredElement("mobile-menu-toggle");
+  const closeMobileMenu = () => {
+    mobileMenu.classList.add("hidden");
+    mobileMenuToggle.setAttribute("aria-expanded", "false");
+    mobileMenuToggle.setAttribute("aria-label", "Open navigation menu");
+  };
+
+  mobileMenuToggle.addEventListener("click", () => {
+    const isExpanded = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+    mobileMenu.classList.toggle("hidden", isExpanded);
+    mobileMenuToggle.setAttribute("aria-expanded", String(!isExpanded));
+    mobileMenuToggle.setAttribute(
+      "aria-label",
+      isExpanded ? "Open navigation menu" : "Close navigation menu",
+    );
+  });
+  mobileMenu.querySelectorAll("nav a").forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
   getRequiredElement("hero-actions").innerHTML = renderList(
     data.actions,
     renderHeroAction,
