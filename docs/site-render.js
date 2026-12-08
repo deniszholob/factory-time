@@ -188,26 +188,84 @@ function renderGalleryImages(items) {
   return html;
 }
 
+function getCreatorInitials(creator) {
+  return creator
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+}
+
 function renderVideo(video) {
+  const videoId = new URL(video.embedUrl).pathname.split("/").filter(Boolean).pop();
+  const creator = video.creator || "";
+  const creatorInitials = creator
+    ? escapeHtml(getCreatorInitials(creator))
+    : "";
+  const creatorImage = video.creatorIcon
+    ? `<img src="${escapeHtml(video.creatorIcon)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" class="absolute inset-0 h-full w-full rounded-full object-cover" />`
+    : "";
+  const creatorAvatar = creator
+    ? `<span class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gold-500 font-heading text-sm font-bold text-void-950 shadow-solid"><span>${creatorInitials}</span>${creatorImage}</span>`
+    : "";
+  const creatorLabel = creator
+    ? `<span class="mt-0.5 block truncate text-xs font-medium text-white/90 drop-shadow-lg">${escapeHtml(creator)}</span>`
+    : "";
+  const ariaLabel = creator
+    ? `Play ${escapeHtml(video.title)} by ${escapeHtml(creator)}`
+    : `Play ${escapeHtml(video.title)}`;
+
   return `
     <div class="overflow-hidden rounded-lg border border-sand-700/30 bg-black/20 transition-colors hover:border-gold-600/50">
-      <iframe
-        src="${escapeHtml(video.embedUrl)}"
-        title="${escapeHtml(video.title)}"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-        loading="lazy"
-        class="aspect-video w-full"
-      ></iframe>
-
+      <button
+        type="button"
+        data-embed-url="${escapeHtml(video.embedUrl)}"
+        data-video-title="${escapeHtml(video.title)}"
+        aria-label="${ariaLabel}"
+        class="video-placeholder group relative flex aspect-video w-full flex-col justify-between overflow-hidden bg-void-900 p-4 text-left text-sand-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-gold-500"
+      >
+        <img src="https://i.ytimg.com/vi/${escapeHtml(videoId)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"
+          class="absolute inset-0 h-full w-full object-cover" />
+        <span class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/10 to-black/65"></span>
+        <span class="relative flex min-w-0 items-center gap-2">
+          ${creatorAvatar}
+          <span class="min-w-0">
+            <span class="block line-clamp-2 font-heading text-lg font-bold leading-tight drop-shadow-lg">${escapeHtml(video.title)}</span>
+            ${creatorLabel}
+          </span>
+        </span>
+        <span class="absolute left-1/2 top-1/2 flex h-12 w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-[#ff0033] text-white shadow-solid transition-transform group-hover:scale-105">
+          <svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span class="relative flex w-fit items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-sm font-medium text-white shadow-solid">
+          <span>Click to play</span>
+        </span>
+      </button>
     </div>
   `;
 }
-// <div class="border-t border-sand-700/30 px-3 py-2">
-//   <p class="text-sm text-sand-300">${escapeHtml(video.title)}</p>
-// </div>
+
+function loadVideoPlayer(button) {
+  const embedUrl = new URL(button.dataset.embedUrl, window.location.href);
+  embedUrl.hostname = "www.youtube-nocookie.com";
+  embedUrl.searchParams.set("autoplay", "1");
+
+  const iframe = document.createElement("iframe");
+  iframe.src = embedUrl.toString();
+  iframe.title = button.dataset.videoTitle;
+  iframe.setAttribute("frameborder", "0");
+  iframe.setAttribute(
+    "allow",
+    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+  );
+  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  iframe.setAttribute("allowfullscreen", "");
+  iframe.className = "aspect-video w-full";
+  button.replaceWith(iframe);
+}
 
 function renderMediaCategory([category, videos]) {
   return `
@@ -311,6 +369,13 @@ function renderStaticSections() {
     data.galleryImages,
   );
   getRequiredElement("media-grid").innerHTML = renderMediaSections(data.videos);
+  getRequiredElement("media-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-embed-url]");
+
+    if (button !== null) {
+      loadVideoPlayer(button);
+    }
+  });
   getRequiredElement("presskit-grid").innerHTML = renderList(
     data.presskitItems,
     renderPresskitItem,

@@ -149,73 +149,115 @@ window.FactoryTimeData = {
       title: "Factory Time Demo Trailer",
       embedUrl: "https://www.youtube.com/embed/825oAjFG9_w",
       category: "Official",
+      creator: "Denis Zholob",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/486jErrBi-_XvhA_bCnqMStZSwsycOUERvGPXqaw3Iqd26_yTBf-CVsUgNi0iHtZVKH1-aaRA1I=s72-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Factory Time Developer Gameplay - Factory Automation Incremental",
       embedUrl: "https://www.youtube.com/embed/FQIiOtefRmQ",
       category: "Official",
+      creator: "Denis Zholob",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/486jErrBi-_XvhA_bCnqMStZSwsycOUERvGPXqaw3Iqd26_yTBf-CVsUgNi0iHtZVKH1-aaRA1I=s72-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "New Factory Incremental! | Factory Time (demo)",
       embedUrl: "https://www.youtube.com/embed/CTxNZeGqJBc",
       category: "Community Highlights",
+      creator: "Glidercat",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_kuXW9FI6gvWqkM7sVGhOdiebiXsHo2jqeoHuTb7oYNkA=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title:
         "At the End of Everything… We Start Building – Factory Time – First Look",
       embedUrl: "https://www.youtube.com/embed/m0xw2ZR2XYw",
       category: "Community Highlights",
+      creator: "Dark Skye Gaming",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/lmd2xaI8H_ijgLjBdTlojJngPthXNfL1AooSO4EjQr3afRSkzw24xW3xpvLDeVa7WPUfhlG2Qw=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Factory Time - Demo - Let's Play",
       embedUrl: "https://www.youtube.com/embed/AzaWmpuYxAk",
       category: "Community Highlights",
+      creator: "Wally1169",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_k7A3jpw5SO5V4A1XUhw8ghDUY4gW_fcC67gjOXTyiAHOM=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "A Promising Incremental Factory Builder",
       embedUrl: "https://www.youtube.com/embed/j2saqx77aWk",
       category: "Community Highlights",
+      creator: "MicBeMac Games",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/Iusu62A9Sa5XrGibOP6oON5j-hriVzo_bZVPOXx31mDdqNqSv6z-WDqlp2aHX8Tj1jcQvX3EWg=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "It's Time To Factory! - Factory Time - First Look",
       embedUrl: "https://www.youtube.com/embed/6dsCHno8Apw",
       category: "Community Highlights",
+      creator: "Zahait",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_lZryUHE9g98F6gyVQB_zOwJBkVKqfErXX5tyF9HWl2WQ=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Factory Time – From Hand Crafting to Universe‑Ending Automation",
       embedUrl: "https://www.youtube.com/embed/9bbwVVe8X9M",
       category: "Community Highlights",
+      creator: "shirlierox",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_kFBAAIZIoSWx3DusN0fcFMqlPBiiFlcbBZyozBJav4QA=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title:
         "Never Thought Managing a Factory Would be This Simple! | Factory Time - Demo",
       embedUrl: "https://www.youtube.com/embed/NSMSZXqUsRU",
       category: "Community Highlights",
+      creator: "Kai2Gaming",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_mFt2xgGHTwCXLbAMllrgdYC5S9ZLzUtDqbAOt3gKEwEg=s160-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Let's play and roast your Next Fest demos",
       embedUrl: "https://www.youtube.com/embed/TCANJVGloq8?start=10021",
       category: "Community Highlights",
+      creator: "BiteMe Games",
+      creatorIcon:
+        "https://yt3.ggpht.com/T2UGIW5MD6ErPDHqtwJUcGwq68H6CxMGUXH72ktcoRKX_0z72SUy5-q3Wh2GeQlaAPFC3uTMmQ=s88-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Cool Interface... But What Am I Doing?! | Factory Time Demo Dive",
       embedUrl: "https://www.youtube.com/embed/b2g6Mna8p7o",
       category: "Community Highlights",
+      creator: "MapAndMage",
+      creatorIcon:
+        "https://yt3.ggpht.com/-7QfBS1bQcWmfJdV2Ehnh9-6vV98Zsdj8xWD7c5MZddSCvnsXxfrjlJ8tNeSbfmLxUBUADhqYiw=s88-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Good Games 200 - Factory Game",
       embedUrl: "https://www.youtube.com/embed/BlRtv7Ypmwk",
       category: "Community Highlights",
+      creator: "Fort Kenmei",
+      creatorIcon:
+        "https://yt3.ggpht.com/-bImfgmVB_HP_xXGsHwQwVjyA7i38diFCNRn70nTICATYAmw9bbo5saHSQBGpub9u6tQOvlT-vY=s88-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Factory Time Speed Run",
       embedUrl: "https://www.youtube.com/embed/Ucpzsc7s0UY",
       category: "Speed Runs",
+      creator: "BluSkyBun",
+      creatorIcon:
+        "https://yt3.ggpht.com/daiLGaoUJbNxMTV7JXcm0jRkjgwK8UV4bJrnQC5TDphTxju-e70gvR6TINMJydeASl6dk1uYpMQ=s88-c-k-c0x00ffffff-no-rj",
     },
     {
       title: "Factory Time Speed Run 2",
       embedUrl: "https://www.youtube.com/embed/wQD8tN-KQDw",
       category: "Speed Runs",
+      creator: "Drumboardist",
+      creatorIcon:
+        "https://yt3.ggpht.com/ytc/AIdro_nUsKiV-3ttHZu7O4sHSV6TvmgWxs3vq2WC8d7v5BfBjA=s88-c-k-c0x00ffffff-no-rj",
     },
   ],
 
