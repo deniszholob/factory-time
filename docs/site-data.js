@@ -1,5 +1,5 @@
 window.FactoryTimeData = {
-  navItems: ["Home", "About", "Features", "Gallery", "Media", "Presskit"],
+  navItems: ["About", "Features", "Gallery", "Media", "Presskit", "Stats"],
 
   actions: [
     {
