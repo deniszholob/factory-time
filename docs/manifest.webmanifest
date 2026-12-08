@@ -13,7 +13,7 @@
   "prefer_related_applications": false,
   "screenshots": [
     {
-      "src": "brand/factory-time_store-capsule-vertical-v2.png",
+      "src": "brand/factory-time_store-capsule-vertical-v3.png",
       "sizes": "748x896",
       "type": "image/png",
       "form_factor": "narrow",
@@ -21,7 +21,7 @@
       "description": "A factory automation incremental game at the end of the universe."
     },
     {
-      "src": "brand/factory-time_store-capsule-main-v2.png",
+      "src": "brand/factory-time_store-capsule-main-v3.png",
       "sizes": "1232x706",
       "type": "image/png",
       "form_factor": "wide",
