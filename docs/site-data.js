@@ -263,34 +263,40 @@ window.FactoryTimeData = {
 
   presskitItems: [
     {
+      title: "Logo",
       href: "brand/ft-logo.png",
       image: "brand/ft-logo.png",
       alt: "Factory Time Logo",
     },
     {
+      title: "Robot (No Shadow)",
       href: "brand/ft-robot.png",
       image: "brand/ft-robot.png",
       alt: "Factory Time Robot",
     },
     {
+      title: "Robot (Shadow)",
       href: "brand/ft-robot-shadow.png",
       image: "brand/ft-robot-shadow.png",
-      alt: "Factory Time Robot",
+      alt: "Factory Time Robot with Shadow",
     },
     {
+      title: "Ships",
       href: "brand/ft-ships.png",
       image: "brand/ft-ships.png",
       alt: "Factory Time Ships",
     },
     {
+      title: "Ships Background",
       href: "brand/ft-bg.png",
       image: "brand/ft-bg.png",
-      alt: "Factory Time Background",
+      alt: "Factory Time Background with Ships",
     },
     {
+      title: "Plain Background",
       href: "brand/ft-bg-plain.png",
       image: "brand/ft-bg-plain.png",
-      alt: "Factory Time Background Plain",
+      alt: "Factory Time Plain Background",
     },
   ],
 

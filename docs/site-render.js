@@ -306,9 +306,10 @@ function renderPresskitItem(item) {
     <a
       href="${escapeHtml(item.href)}"
       download
-      class="group relative flex min-h-32 items-center justify-center overflow-hidden rounded-lg border border-sand-700/30 bg-sand-900/20 p-4 transition-colors hover:border-gold-600/50"
+      class="group relative flex min-h-32 items-center justify-center overflow-hidden rounded-lg border border-sand-700/30 bg-sand-900/20 p-4 pt-9 transition-colors hover:border-gold-600/50"
     >
       <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.alt)}" class="max-h-full max-w-full object-contain" loading="lazy" />
+      <span class="absolute inset-x-0 top-0 bg-black/70 px-2 py-1 text-center font-heading text-xs uppercase tracking-[0.14em] text-sand-300">${escapeHtml(item.title || item.alt)}</span>
       <span class="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-center font-heading text-xs uppercase tracking-[0.14em] text-sand-300 opacity-0 transition-opacity group-hover:opacity-100">Download</span>
     </a>
   `;
