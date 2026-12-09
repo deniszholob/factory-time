@@ -228,6 +228,14 @@ window.FactoryTimeData = {
         "https://yt3.ggpht.com/T2UGIW5MD6ErPDHqtwJUcGwq68H6CxMGUXH72ktcoRKX_0z72SUy5-q3Wh2GeQlaAPFC3uTMmQ=s88-c-k-c0x00ffffff-no-rj",
     },
     {
+      title: "# 工廠自動化... 感覺是這樣的放置遊戲｜Factory Time Demo【DD】",
+      embedUrl: "https://www.youtube.com/embed/S7IxJnyM-9Y",
+      category: "Community Highlights",
+      creator: "DD 遊戲Ch.",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/6gWNBQky4UdnJuKtOga8gkONPv5tFry_39kDJlib-zqCFUJvY-t8cAiZi1TtIC_Fc-exoWZTxw=s72-c-k-c0x00ffffff-no-rj",
+    },
+    {
       title: "Cool Interface... But What Am I Doing?! | Factory Time Demo Dive",
       embedUrl: "https://www.youtube.com/embed/b2g6Mna8p7o",
       category: "Community Highlights",
