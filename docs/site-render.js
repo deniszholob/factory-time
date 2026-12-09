@@ -283,11 +283,26 @@ function renderMediaCategory([category, videos]) {
   `;
 }
 
-function renderMediaSections(videos) {
+function renderMediaVersion(version, videos) {
+  const content = videos.length
+    ? renderList(Array.from(groupMediaCategories(videos).entries()), renderMediaCategory)
+    : `<p class="rounded-lg border border-sand-700/30 bg-black/20 px-5 py-8 text-center text-sand-400">Full game videos coming soon.</p>`;
+
+  return `
+    <section class="space-y-5">
+      <div class="flex items-baseline justify-between gap-4 border-b border-sand-700/40 pb-3">
+        <h3 class="font-heading text-2xl font-bold uppercase tracking-[0.12em] text-sand-100">${escapeHtml(version)}</h3>
+        <span class="text-xs uppercase tracking-[0.14em] text-sand-500">${videos.length} video${videos.length === 1 ? "" : "s"}</span>
+      </div>
+      <div class="space-y-8">${content}</div>
+    </section>
+  `;
+}
+
+function groupMediaCategories(videos) {
   const groupedVideos = new Map();
 
-  for (let index = 0; index < videos.length; index += 1) {
-    const video = videos[index];
+  for (const video of videos) {
     const category = video.category || "Other";
     const existing = groupedVideos.get(category);
 
@@ -298,7 +313,29 @@ function renderMediaSections(videos) {
     }
   }
 
-  return renderList(Array.from(groupedVideos.entries()), renderMediaCategory);
+  return groupedVideos;
+}
+
+function renderMediaSections(videos) {
+  const videosByVersion = new Map([
+    ["Full Game", []],
+    ["Demo", []],
+  ]);
+
+  for (const video of videos) {
+    const version = video.gameVersion || "Demo";
+    const existing = videosByVersion.get(version);
+
+    if (existing) {
+      existing.push(video);
+    } else {
+      videosByVersion.set(version, [video]);
+    }
+  }
+
+  return renderList(Array.from(videosByVersion.entries()), ([version, versionVideos]) =>
+    renderMediaVersion(version, versionVideos),
+  );
 }
 
 function renderPresskitItem(item) {
