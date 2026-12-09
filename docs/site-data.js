@@ -145,6 +145,19 @@ window.FactoryTimeData = {
   ],
 
   videos: [
+    // #region Full Game Vids
+    {
+      title:
+        "Building the Last FACTORY Before the Universe ENDS - Factory Time",
+      embedUrl: "https://www.youtube.com/embed/M-rEJoauJbI",
+      category: "Community Highlights",
+      isDemo: false,
+      creator: "Dark Skye Gaming",
+      creatorIcon:
+        "https://yt3.ggpht.com/lmd2xaI8H_ijgLjBdTlojJngPthXNfL1AooSO4EjQr3afRSkzw24xW3xpvLDeVa7WPUfhlG2Qw=s48-c-k-c0x00ffffff-no-rj",
+    },
+    // #endregion
+    // #region Demo Game Vids
     {
       title: "Factory Time Demo Trailer",
       embedUrl: "https://www.youtube.com/embed/825oAjFG9_w",
@@ -282,6 +295,7 @@ window.FactoryTimeData = {
       creatorIcon:
         "https://yt3.ggpht.com/ytc/AIdro_nUsKiV-3ttHZu7O4sHSV6TvmgWxs3vq2WC8d7v5BfBjA=s88-c-k-c0x00ffffff-no-rj",
     },
+    // #endregion
   ],
 
   presskitItems: [
