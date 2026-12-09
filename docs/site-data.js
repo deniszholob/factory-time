@@ -148,6 +148,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time Demo Trailer",
       embedUrl: "https://www.youtube.com/embed/825oAjFG9_w",
+      isDemo: true,
       category: "Official",
       creator: "Denis Zholob",
       creatorIcon:
@@ -156,6 +157,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time Developer Gameplay - Factory Automation Incremental",
       embedUrl: "https://www.youtube.com/embed/FQIiOtefRmQ",
+      isDemo: true,
       category: "Official",
       creator: "Denis Zholob",
       creatorIcon:
@@ -164,6 +166,7 @@ window.FactoryTimeData = {
     {
       title: "New Factory Incremental! | Factory Time (demo)",
       embedUrl: "https://www.youtube.com/embed/CTxNZeGqJBc",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Glidercat",
       creatorIcon:
@@ -173,6 +176,7 @@ window.FactoryTimeData = {
       title:
         "At the End of Everything… We Start Building – Factory Time – First Look",
       embedUrl: "https://www.youtube.com/embed/m0xw2ZR2XYw",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Dark Skye Gaming",
       creatorIcon:
@@ -181,6 +185,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time - Demo - Let's Play",
       embedUrl: "https://www.youtube.com/embed/AzaWmpuYxAk",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Wally1169",
       creatorIcon:
@@ -189,6 +194,7 @@ window.FactoryTimeData = {
     {
       title: "A Promising Incremental Factory Builder",
       embedUrl: "https://www.youtube.com/embed/j2saqx77aWk",
+      isDemo: true,
       category: "Community Highlights",
       creator: "MicBeMac Games",
       creatorIcon:
@@ -197,6 +203,7 @@ window.FactoryTimeData = {
     {
       title: "It's Time To Factory! - Factory Time - First Look",
       embedUrl: "https://www.youtube.com/embed/6dsCHno8Apw",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Zahait",
       creatorIcon:
@@ -205,6 +212,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time – From Hand Crafting to Universe‑Ending Automation",
       embedUrl: "https://www.youtube.com/embed/9bbwVVe8X9M",
+      isDemo: true,
       category: "Community Highlights",
       creator: "shirlierox",
       creatorIcon:
@@ -214,6 +222,7 @@ window.FactoryTimeData = {
       title:
         "Never Thought Managing a Factory Would be This Simple! | Factory Time - Demo",
       embedUrl: "https://www.youtube.com/embed/NSMSZXqUsRU",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Kai2Gaming",
       creatorIcon:
@@ -222,6 +231,7 @@ window.FactoryTimeData = {
     {
       title: "Let's play and roast your Next Fest demos",
       embedUrl: "https://www.youtube.com/embed/TCANJVGloq8?start=10021",
+      isDemo: true,
       category: "Community Highlights",
       creator: "BiteMe Games",
       creatorIcon:
@@ -230,6 +240,7 @@ window.FactoryTimeData = {
     {
       title: "# 工廠自動化... 感覺是這樣的放置遊戲｜Factory Time Demo【DD】",
       embedUrl: "https://www.youtube.com/embed/S7IxJnyM-9Y",
+      isDemo: true,
       category: "Community Highlights",
       creator: "DD 遊戲Ch.",
       creatorIcon:
@@ -238,6 +249,7 @@ window.FactoryTimeData = {
     {
       title: "Cool Interface... But What Am I Doing?! | Factory Time Demo Dive",
       embedUrl: "https://www.youtube.com/embed/b2g6Mna8p7o",
+      isDemo: true,
       category: "Community Highlights",
       creator: "MapAndMage",
       creatorIcon:
@@ -246,6 +258,7 @@ window.FactoryTimeData = {
     {
       title: "Good Games 200 - Factory Game",
       embedUrl: "https://www.youtube.com/embed/BlRtv7Ypmwk",
+      isDemo: true,
       category: "Community Highlights",
       creator: "Fort Kenmei",
       creatorIcon:
@@ -254,6 +267,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time Speed Run",
       embedUrl: "https://www.youtube.com/embed/Ucpzsc7s0UY",
+      isDemo: true,
       category: "Speed Runs",
       creator: "BluSkyBun",
       creatorIcon:
@@ -262,6 +276,7 @@ window.FactoryTimeData = {
     {
       title: "Factory Time Speed Run 2",
       embedUrl: "https://www.youtube.com/embed/wQD8tN-KQDw",
+      isDemo: true,
       category: "Speed Runs",
       creator: "Drumboardist",
       creatorIcon:

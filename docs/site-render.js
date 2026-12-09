@@ -323,7 +323,7 @@ function renderMediaSections(videos) {
   ]);
 
   for (const video of videos) {
-    const version = video.gameVersion || "Demo";
+    const version = video.isDemo === true ? "Demo" : "Full Game";
     const existing = videosByVersion.get(version);
 
     if (existing) {
