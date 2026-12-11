@@ -214,6 +214,15 @@ window.FactoryTimeData = {
         "https://yt3.googleusercontent.com/ytc/AIdro_k7A3jpw5SO5V4A1XUhw8ghDUY4gW_fcC67gjOXTyiAHOM=s160-c-k-c0x00ffffff-no-rj",
     },
     {
+      title: "Factory Time - Incremental Factory - Let's Play",
+      embedUrl: "https://www.youtube.com/embed/9GpyvCkiHzY",
+      isDemo: false,
+      category: "Community Highlights",
+      creator: "Wally1169",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_k7A3jpw5SO5V4A1XUhw8ghDUY4gW_fcC67gjOXTyiAHOM=s160-c-k-c0x00ffffff-no-rj",
+    },
+    {
       title: "A Promising Incremental Factory Builder",
       embedUrl: "https://www.youtube.com/embed/j2saqx77aWk",
       isDemo: true,
