@@ -147,6 +147,15 @@ window.FactoryTimeData = {
   videos: [
     // #region Full Game Vids
     {
+      title: "Factory Time Release Date Trailer",
+      embedUrl: "https://www.youtube.com/embed/172m8Ji4Cmg",
+      isDemo: false,
+      category: "Official",
+      creator: "Denis Zholob",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/486jErrBi-_XvhA_bCnqMStZSwsycOUERvGPXqaw3Iqd26_yTBf-CVsUgNi0iHtZVKH1-aaRA1I=s72-c-k-c0x00ffffff-no-rj",
+    },
+    {
       title:
         "Building the Last FACTORY Before the Universe ENDS - Factory Time",
       embedUrl: "https://www.youtube.com/embed/M-rEJoauJbI",
