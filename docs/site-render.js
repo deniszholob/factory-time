@@ -34,11 +34,12 @@ function headingId(prefix, value) {
 
 function renderHeadingPermalink(targetId, label) {
   return `
-    <a href="#${escapeHtml(targetId)}" class="absolute -left-7 top-1/2 -translate-y-1/2 text-gold-400 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400" aria-label="Link to ${escapeHtml(label)}" title="Link to ${escapeHtml(label)}">
+    <a href="#${escapeHtml(targetId)}" data-copy-heading-link class="absolute -left-7 top-1/2 -translate-y-1/2 text-gold-400 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400" aria-label="Copy link to ${escapeHtml(label)}">
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
         <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
       </svg>
+      <span data-copy-link-tooltip role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded bg-void-900 px-2 py-1 text-xs font-medium text-sand-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">Copy link</span>
     </a>
   `;
 }
@@ -55,6 +56,50 @@ function addSectionPermalinks() {
       escapeHtml(heading.textContent.trim());
     heading.replaceChildren(headingContent);
   }
+}
+
+async function copyHeadingLink(link) {
+  const url = new URL(link.getAttribute("href"), window.location.href).href;
+  const tooltip = link.querySelector("[data-copy-link-tooltip]");
+
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const temporaryInput = document.createElement("textarea");
+    temporaryInput.value = url;
+    temporaryInput.setAttribute("readonly", "");
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.opacity = "0";
+    document.body.append(temporaryInput);
+    temporaryInput.select();
+    const copied = document.execCommand("copy");
+    temporaryInput.remove();
+
+    if (!copied) {
+      tooltip.textContent = "Copy failed";
+      window.setTimeout(() => {
+        tooltip.textContent = "Copy link";
+      }, 1400);
+      return;
+    }
+  }
+
+  tooltip.textContent = "Copied!";
+  window.setTimeout(() => {
+    tooltip.textContent = "Copy link";
+  }, 1400);
+}
+
+function bindHeadingLinkCopy() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-copy-heading-link]");
+    if (!link) {
+      return;
+    }
+
+    event.preventDefault();
+    copyHeadingLink(link);
+  });
 }
 
 function renderList(items, renderItem) {
@@ -617,6 +662,7 @@ function bindLightbox(state) {
 function initializePage() {
   renderStaticSections();
   addSectionPermalinks();
+  bindHeadingLinkCopy();
   bindLightbox(createLightboxState());
 }
 
