@@ -21,6 +21,17 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+function headingId(prefix, value) {
+  const slugify = (text) =>
+    String(text)
+      .normalize("NFKD")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+  return `${slugify(prefix)}-${slugify(value) || "heading"}`;
+}
+
 function renderList(items, renderItem) {
   let html = "";
 
@@ -95,7 +106,7 @@ function renderAboutPoint(point) {
         <img src="${escapeHtml(point.icon)}" alt="${escapeHtml(point.alt)}" class="h-6 w-6" loading="lazy" />
       </div>
       <div>
-        <h3 class="mb-1 font-heading font-bold text-sand-100">${escapeHtml(point.title)}</h3>
+        <h3 id="${headingId("about-point", point.title)}" class="mb-1 font-heading font-bold text-sand-100">${escapeHtml(point.title)}</h3>
         <p class="text-sm text-sand-400">${escapeHtml(point.description)}</p>
       </div>
     </div>
@@ -149,7 +160,7 @@ function renderFeature(feature) {
         <div class="inline-flex h-12 w-12 items-center justify-center rounded-md border ${getFeatureIconClass(feature)}">
           <img src="${escapeHtml(feature.icon)}" alt="${escapeHtml(feature.alt)}" class="h-6 w-6" loading="lazy" />
         </div>
-          <h3 class="font-heading text-2xl font-bold text-sand-100">${escapeHtml(feature.title)}</h3>
+          <h3 id="${headingId("feature-detail", feature.title)}" class="font-heading text-2xl font-bold text-sand-100">${escapeHtml(feature.title)}</h3>
       </div>
 
       <div class="flex h-full flex-col gap-5">
@@ -267,13 +278,13 @@ function loadVideoPlayer(button) {
   button.replaceWith(iframe);
 }
 
-function renderMediaCategory([category, videos]) {
+function renderMediaCategory([category, videos], version) {
   return `
     <div class="space-y-4">
       <div class="flex items-baseline justify-between gap-4">
-        <h3 class="font-heading text-xl font-semibold uppercase tracking-[0.12em] text-sand-200">
+        <h4 id="${headingId(`media-${version}`, category)}" class="font-heading text-xl font-semibold uppercase tracking-[0.12em] text-sand-200">
           ${escapeHtml(category)}
-        </h3>
+        </h4>
         <span class="text-xs uppercase tracking-[0.14em] text-sand-500">${videos.length} video${videos.length === 1 ? "" : "s"}</span>
       </div>
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -285,13 +296,15 @@ function renderMediaCategory([category, videos]) {
 
 function renderMediaVersion(version, videos) {
   const content = videos.length
-    ? renderList(Array.from(groupMediaCategories(videos).entries()), renderMediaCategory)
+    ? renderList(Array.from(groupMediaCategories(videos).entries()), (category) =>
+        renderMediaCategory(category, version),
+      )
     : `<p class="rounded-lg border border-sand-700/30 bg-black/20 px-5 py-8 text-center text-sand-400">Full game videos coming soon.</p>`;
 
   return `
     <section class="space-y-5">
       <div class="flex items-baseline justify-between gap-4 border-b border-sand-700/40 pb-3">
-        <h3 class="font-heading text-2xl font-bold uppercase tracking-[0.12em] text-sand-100">${escapeHtml(version)}</h3>
+        <h3 id="${headingId("media", version)}" class="font-heading text-2xl font-bold uppercase tracking-[0.12em] text-sand-100">${escapeHtml(version)}</h3>
         <span class="text-xs uppercase tracking-[0.14em] text-sand-500">${videos.length} video${videos.length === 1 ? "" : "s"}</span>
       </div>
       <div class="space-y-8">${content}</div>
