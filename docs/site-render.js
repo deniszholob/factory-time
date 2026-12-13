@@ -32,6 +32,31 @@ function headingId(prefix, value) {
   return `${slugify(prefix)}-${slugify(value) || "heading"}`;
 }
 
+function renderHeadingPermalink(targetId, label) {
+  return `
+    <a href="#${escapeHtml(targetId)}" class="absolute -left-7 top-1/2 -translate-y-1/2 text-gold-400 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-400" aria-label="Link to ${escapeHtml(label)}" title="Link to ${escapeHtml(label)}">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+    </a>
+  `;
+}
+
+function addSectionPermalinks() {
+  const headings = document.querySelectorAll("[data-section-permalink]");
+
+  for (const heading of headings) {
+    const sectionId = heading.dataset.sectionPermalink;
+    const headingContent = document.createElement("span");
+    headingContent.className = "group relative inline-block";
+    headingContent.innerHTML =
+      renderHeadingPermalink(sectionId, `${sectionId} section`) +
+      escapeHtml(heading.textContent.trim());
+    heading.replaceChildren(headingContent);
+  }
+}
+
 function renderList(items, renderItem) {
   let html = "";
 
@@ -279,11 +304,13 @@ function loadVideoPlayer(button) {
 }
 
 function renderMediaCategory([category, videos], version) {
+  const id = headingId(`media-${version}`, category);
+
   return `
     <div class="space-y-4">
       <div class="flex items-baseline justify-between gap-4">
         <h4 id="${headingId(`media-${version}`, category)}" class="font-heading text-xl font-semibold uppercase tracking-[0.12em] text-sand-200">
-          ${escapeHtml(category)}
+          <span class="group relative inline-block">${renderHeadingPermalink(id, category)}${escapeHtml(category)}</span>
         </h4>
         <span class="text-xs uppercase tracking-[0.14em] text-sand-500">${videos.length} video${videos.length === 1 ? "" : "s"}</span>
       </div>
@@ -295,6 +322,7 @@ function renderMediaCategory([category, videos], version) {
 }
 
 function renderMediaVersion(version, videos) {
+  const id = headingId("media", version);
   const content = videos.length
     ? renderList(Array.from(groupMediaCategories(videos).entries()), (category) =>
         renderMediaCategory(category, version),
@@ -304,7 +332,7 @@ function renderMediaVersion(version, videos) {
   return `
     <section class="space-y-5">
       <div class="flex items-baseline justify-between gap-4 border-b border-sand-700/40 pb-3">
-        <h3 id="${headingId("media", version)}" class="font-heading text-2xl font-bold uppercase tracking-[0.12em] text-sand-100">${escapeHtml(version)}</h3>
+        <h3 id="${id}" class="font-heading text-2xl font-bold uppercase tracking-[0.12em] text-sand-100"><span class="group relative inline-block">${renderHeadingPermalink(id, version)}${escapeHtml(version)}</span></h3>
         <span class="text-xs uppercase tracking-[0.14em] text-sand-500">${videos.length} video${videos.length === 1 ? "" : "s"}</span>
       </div>
       <div class="space-y-8">${content}</div>
@@ -588,6 +616,7 @@ function bindLightbox(state) {
 
 function initializePage() {
   renderStaticSections();
+  addSectionPermalinks();
   bindLightbox(createLightboxState());
 }
 
