@@ -269,6 +269,15 @@ window.FactoryTimeData = {
         "https://yt3.ggpht.com/T2UGIW5MD6ErPDHqtwJUcGwq68H6CxMGUXH72ktcoRKX_0z72SUy5-q3Wh2GeQlaAPFC3uTMmQ=s88-c-k-c0x00ffffff-no-rj",
     },
     {
+      title: "My robots are now building robots | Playing Factorio Time",
+      embedUrl: "https://www.youtube.com/embed/8G4_sba5TSo",
+      isDemo: true,
+      category: "Community Highlights",
+      creator: "Pommesgeneral",
+      creatorIcon:
+        "https://yt3.ggpht.com/uR0eVjLDFT87wu0dBRwTzcv6HdIaNgvfApEruNL2-Q3kQEnf4DtcOz-5zOKWjr7u4C6li0PIBpY=s48-c-k-c0x00ffffff-no-rj",
+    },
+    {
       title: "# 工廠自動化... 感覺是這樣的放置遊戲｜Factory Time Demo【DD】",
       embedUrl: "https://www.youtube.com/embed/S7IxJnyM-9Y",
       isDemo: true,
