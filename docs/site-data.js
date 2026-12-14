@@ -16,7 +16,7 @@ window.FactoryTimeData = {
       id: "steam",
       label: "Play Demo",
       shortLabel: "PLAY DEMO",
-      heroLabel: "PLAY DEMO & WISHLIST",
+      heroLabel: "BUY ON STEAM",
       href: "https://store.steampowered.com/app/4021110/?utm_source=factory-time-website",
       icon: "game-icons/brand-icons/steam.png",
       alt: "Steam",
