@@ -165,6 +165,24 @@ window.FactoryTimeData = {
       creatorIcon:
         "https://yt3.ggpht.com/lmd2xaI8H_ijgLjBdTlojJngPthXNfL1AooSO4EjQr3afRSkzw24xW3xpvLDeVa7WPUfhlG2Qw=s48-c-k-c0x00ffffff-no-rj",
     },
+    {
+      title: "Factory Time - Incremental Factory - Let's Play",
+      embedUrl: "https://www.youtube.com/embed/9GpyvCkiHzY",
+      isDemo: false,
+      category: "Community Highlights",
+      creator: "Wally1169",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/ytc/AIdro_k7A3jpw5SO5V4A1XUhw8ghDUY4gW_fcC67gjOXTyiAHOM=s160-c-k-c0x00ffffff-no-rj",
+    },
+    {
+      title: "A Simple But Very Addictive Clicker Factory Builder",
+      embedUrl: "https://www.youtube.com/embed/2o0By4kgd38",
+      isDemo: false,
+      category: "Community Highlights",
+      creator: "MicBeMac Games",
+      creatorIcon:
+        "https://yt3.googleusercontent.com/Iusu62A9Sa5XrGibOP6oON5j-hriVzo_bZVPOXx31mDdqNqSv6z-WDqlp2aHX8Tj1jcQvX3EWg=s160-c-k-c0x00ffffff-no-rj",
+    },
     // #endregion
     // #region Demo Game Vids
     {
@@ -208,15 +226,6 @@ window.FactoryTimeData = {
       title: "Factory Time - Demo - Let's Play",
       embedUrl: "https://www.youtube.com/embed/AzaWmpuYxAk",
       isDemo: true,
-      category: "Community Highlights",
-      creator: "Wally1169",
-      creatorIcon:
-        "https://yt3.googleusercontent.com/ytc/AIdro_k7A3jpw5SO5V4A1XUhw8ghDUY4gW_fcC67gjOXTyiAHOM=s160-c-k-c0x00ffffff-no-rj",
-    },
-    {
-      title: "Factory Time - Incremental Factory - Let's Play",
-      embedUrl: "https://www.youtube.com/embed/9GpyvCkiHzY",
-      isDemo: false,
       category: "Community Highlights",
       creator: "Wally1169",
       creatorIcon:
