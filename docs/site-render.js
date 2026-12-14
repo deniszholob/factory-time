@@ -440,8 +440,12 @@ function renderPresskitItem(item) {
 
 function renderFooterSocialLink(action) {
   return `
-    <a href="${escapeHtml(action.href)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sand-500 transition-colors hover:text-gold-400">
-      <img src="${escapeHtml(action.icon)}" alt="${escapeHtml(action.alt)}" class="h-6 w-6" loading="lazy" />
+    <a href="${escapeHtml(action.href)}" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center text-sand-500 transition-colors hover:text-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
+      <span class="relative h-6 w-6">
+        <img src="${escapeHtml(action.icon)}" alt="${escapeHtml(action.alt)}" class="h-full w-full transition duration-200 group-hover:scale-110 group-hover:opacity-0 group-focus-visible:scale-110 group-focus-visible:opacity-0" loading="lazy" />
+        <span aria-hidden="true" class="absolute inset-0 bg-[#d8c69e] opacity-0 transition duration-200 group-hover:scale-110 group-hover:opacity-100 group-focus-visible:scale-110 group-focus-visible:opacity-100" style="-webkit-mask: url('${escapeHtml(action.icon)}') center / contain no-repeat; mask: url('${escapeHtml(action.icon)}') center / contain no-repeat;"></span>
+      </span>
+      <span role="tooltip" class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded bg-void-900 px-2 py-1 text-xs font-medium text-sand-100 opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">${escapeHtml(action.alt)}</span>
     </a>
   `;
 }

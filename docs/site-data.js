@@ -443,6 +443,11 @@ window.FactoryTimeData = {
       alt: "Steam",
     },
     {
+      href: "https://www.protondb.com/app/4021110",
+      icon: "game-icons/brand-icons/protondb.png",
+      alt: "ProtonDB",
+    },
+    {
       href: "https://deniszholob.itch.io/factory-time?utm_source=factory-time-website",
       icon: "game-icons/brand-icons/itchio.png",
       alt: "Itch.io",
